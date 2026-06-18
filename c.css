@@ -1,9 +1,34 @@
+:root{
+    --body-bg: lightgrey;
+
+    --header-bg: #fafafa;
+    --header-shadow: rgba(0, 0, 0, 0.15);
+
+    --text-color: black;
+    --white-color: white;
+
+    --primary-color: blue;
+
+    --mobile-menu-bg: black;
+
+    --social-bg: #111827;
+    --social-hover-bg: #38bdf8;
+    --social-hover-shadow: rgba(56, 189, 248, 0.4);
+    --social-shadow: rgba(0, 0, 0, 0.2);
+
+    --btn-primary-bg: #0284c7;
+    --btn-primary-hover-bg: #0284c7;
+
+    --btn-primary-shadow: rgba(14, 165, 233, 0.3);
+    --btn-primary-hover-shadow: rgba(14, 165, 233, 0.4);
+}
+
 *{
     box-sizing: border-box;
     margin: 0;
 }
 body{
-   background-color: lightgrey;
+   background-color: var(--body-bg);
     font-family: 'Poppins', sans-serif;
 }
 .overlay{
@@ -46,9 +71,9 @@ li{
     top: 0;
     left: 0;
     width: 100%;
-    background: #f0f0f0;
+    background: var(--header-bg);
     z-index: 4;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 15px var(--header-shadow);
 }
  .header .container{
     display: flex;
@@ -58,7 +83,7 @@ li{
  .header .my-name h1{
     font-size: 22px;
     font-weight: bold;
-    color: black;
+    color: var(--text-color);
  }
  .header header{
     flex: 1;
@@ -75,7 +100,7 @@ li{
  }
  .header ul li a{
     font-size: 20px;
-    color: black;
+    color: var(--text-color);
     padding: 23px 20px 20px;
     position: relative;
 
@@ -86,7 +111,7 @@ li{
     top: 0;
     left: 0;
     width: 0;
-    background-color: blue;
+    background-color: var(--primary-color);
     height: 3px;
     transition: 0.3s;
 }
@@ -94,8 +119,8 @@ li{
     width: 100%;
 }
 .header ul li a:hover{
-    color: blue;
-    background-color: #f0f0f0;
+    color: var(--primary-color);
+    background-color: var(--header-bg);
 }
 .menu-btn{
     display: none;
@@ -105,7 +130,7 @@ li{
     transition: 0.3s;
 }
 .menu-btn:hover{
-    background: #f0f0f0;
+    background: var(--header-bg);
 }
 .menu-icon{
     font-size: 24px;
@@ -129,7 +154,7 @@ header ul .close-btn{
         height: 100%;
         width: 75%;
         padding: 50px 0;
-        background-color: black;
+        background-color: var(--mobile-menu-bg);
         text-align: center;
         transition: 0.8s;
     }
@@ -137,7 +162,7 @@ header ul .close-btn{
         margin: 20px 0;
     }
     .header ul li a{
-      color: white;
+      color: var(--white-color);
     }
     .header ul li a:hover{
      background-color: transparent;
@@ -170,7 +195,7 @@ header ul .close-btn{
   content: "";
   position: absolute;
   top: 85%;
-  background-color: blue;
+  background-color: var(--btn-primary-bg);
   height: 4px;
   width: 35%;
   left: 0;
@@ -184,26 +209,33 @@ header ul .close-btn{
     transform: translateX(-100%);
     opacity: 0;
     transition: 1.7s ;
-}
-.landing .img{
+  }
+.landing .img
+{
  transform: translateX(100%);
     opacity: 0;
     transition: 1.7s;
-}
+    height: 1000px;
+  }
 .left-landing.show,
 .img.show{
     transform: translateX(0);
     opacity: 1;
 }
-.landing section img{
-  height: 1000px;
-}
-
 .social-icons{
     display: flex;
     gap: 15px;
 }
-
+.me {
+  font-size: 30px;
+  color: var(--btn-primary-bg);
+  display: inline-block;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.me.flip {
+  transform: rotateX(90deg);
+  opacity: 0;
+}
 .social-icons a{
     width: 45px;
     height: 45px;
@@ -211,22 +243,22 @@ header ul .close-btn{
     align-items: center;
     justify-content: center;
 
-    background: #111827;
-    color: white;
+    background: var(--social-bg);
+    color: var(--white-color);
     border-radius: 50%;
 
     font-size: 20px;
 
     transition: 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 10px var(--social-shadow);
 }
 
 /* hover animation */
 .social-icons a:hover{
     transform: translateY(-6px) scale(1.1);
-    background: #38bdf8;
-    color: #fff;
-    box-shadow: 0 8px 20px rgba(56,189,248,0.4);
+    background: var(--social-hover-bg);
+    color: var(--white-color);
+    box-shadow: 0 8px 20px var(--social-hover-shadow);
 }
 .buttons{
     display: flex;
@@ -248,31 +280,31 @@ header ul .close-btn{
 
 /* الزر الأساسي */
 .buttons .first-btn{
-    background:#0ea5e9 ;
-    color: white;
-    box-shadow: 0 6px 15px rgba(14,165,233,.3);
+    background: var(--btn-primary-bg);
+    color: var(--white-color);
+    box-shadow: 0 6px 15px var(--btn-primary-shadow);
     transition: 0.4s;
 }
 
 .buttons .first-btn:hover{
-    background: #0284c7;
+    background: var(--btn-primary-hover-bg);
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(14,165,233,.4);
+    box-shadow: 0 12px 25px var(--btn-primary-hover-shadow);
 }
 
 /* الزر الثاني */
 .contact-btn{
-    background: transparent ;
-    color: #0ea5e9 ;
-    border: 2px solid #0ea5e9 ;
-     transition: 0.4s;
-    box-shadow: 0 12px 25px rgba(14,165,233,.4);
+    background: transparent;
+    color: black;
+    border: 2px solid var(--btn-primary-bg);
+    transition: 0.4s;
+    box-shadow: 0 12px 25px var(--btn-primary-hover-shadow);
 }
 
 .contact-btn:hover{
    transform: translateY(-4px);
-    background: #0ea5e9;
-    color: white ;
+    background: var(--btn-primary-bg);
+    color: var(--white-color);
 }
 
 .moataz{
@@ -290,3 +322,48 @@ header ul .close-btn{
   }
 }
  /* نهاية الاندينج بيج  */
+ /* about */
+ .about{
+  margin-top: -380px;
+  position: relative;
+  z-index: 3;
+  background-color:aliceblue;
+ }
+ .about-sec{
+display: flex;
+    justify-content: space-around;
+    align-items: center;
+ }
+ .about-sec .about-text{
+  height: 258px;
+  display: flex;
+  margin-left: -50px;
+ }
+ .about-text div:first-child img{
+  margin-top: 10px;
+    height: 240px;
+ }
+ .about-text div:nth-child(2){
+  margin-left: 20px;
+ }
+ .about-text div:nth-child(2) h1{
+  margin-top: 8px;
+ }
+ .about-sec div:nth-child(2) p{
+  margin: 20px 0;
+  font-size: 20px;
+ }
+ @media (max-width:992px)
+ {
+  .about-text div:first-child img{display: none;}
+  .about-sec .about-text {
+    margin-left: 0;
+  }
+  .about{
+    height: 415px;
+  }
+  .buttons{
+    flex-wrap: wrap;
+  }
+ }
+ /* end about */

@@ -23,3 +23,17 @@ window.addEventListener("load", function(){
      document.querySelector(".img").classList.add("show");
     
 });
+const roles = ["Frontend Developer", "Backend Developer"];
+let i = 0;
+const el = document.querySelector(".me");
+
+setInterval(() => {
+  el.classList.add("flip");
+
+  setTimeout(() => {
+    i = (i + 1) % roles.length;
+    el.textContent = roles[i];
+    el.classList.remove("flip");
+  }, 300);
+
+}, 4000);
